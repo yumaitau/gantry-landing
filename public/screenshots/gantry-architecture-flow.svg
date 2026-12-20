@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" role="img" aria-label="Gantry Zero Trust file process flow and deployment architecture diagram">
+  <defs>
+    <style>
+      .bg { fill: #0B1220; }
+      .enclave { fill: #151E30; stroke: #27354F; stroke-width: 1.5; }
+      .node-light { fill: #E8EEF8; stroke: #CBD5E1; stroke-width: 1; }
+      .node-teal { fill: #14B8A6; }
+      .node-teal-inner { fill: #CCFBF1; }
+      .node-slate { fill: #1E293B; stroke: #334155; stroke-width: 1.25; }
+      .t-title { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .t-title-w { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; fill: #F8FAFC; }
+      .t-sub { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 600; fill: #0F172A; }
+      .t-sub-m { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 500; fill: #475569; }
+      .t-sub-w { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 500; fill: #94A3B8; }
+      .t-mono { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #5EEAD4; letter-spacing: 0.05em; }
+      .t-mono-amber { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; fill: #FBBF24; letter-spacing: 0.03em; }
+      .flow { fill: none; stroke: #2DD4BF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .flow-dash { fill: none; stroke: #94A3B8; stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; }
+      .flow-amber { fill: none; stroke: #F59E0B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#2DD4BF" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#94A3B8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#F59E0B" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="1240" height="820" rx="14" />
+
+  <!-- Top Ingress Clients (Outside Enclave) -->
+  <g transform="translate(230, 26)">
+    <rect class="node-slate" x="0" y="0" width="186" height="62" rx="10" />
+    <text class="t-title-w" x="93" y="27" text-anchor="middle">Web Workbench</text>
+    <text class="t-sub-w" x="93" y="46" text-anchor="middle">Embedded React SPA</text>
+  </g>
+
+  <g transform="translate(464, 26)">
+    <rect class="node-slate" x="0" y="0" width="194" height="62" rx="10" />
+    <text class="t-title-w" x="97" y="27" text-anchor="middle">Client Apps &amp; AI</text>
+    <text class="t-sub-w" x="97" y="46" text-anchor="middle">REST v4 · MCP · MFT</text>
+  </g>
+
+  <!-- Top-Right Optional External BYO Multi-AV -->
+  <g transform="translate(722, 26)">
+    <rect class="node-slate" x="0" y="0" width="248" height="62" rx="10" stroke="#F59E0B" stroke-width="1.2" />
+    <text class="t-title-w" x="124" y="26" text-anchor="middle">BYO Multi-AV (Optional)</text>
+    <text class="t-sub-w" x="124" y="46" text-anchor="middle">ClamAV · MDE · ICAP AV · MetaDefender</text>
+  </g>
+
+  <!-- TLS 1.3 / mTLS Line between Top Clients -->
+  <line class="flow" x1="416" y1="57" x2="464" y2="57" />
+
+  <!-- Main Gantry Enclave Container -->
+  <rect class="enclave" x="184" y="138" width="796" height="538" rx="16" />
+  <text class="t-mono" x="210" y="166">GANTRY SOVEREIGN NODE  ·  SINGLE PURE-RUST BINARY  (ON-PREM / KUBERNETES / AIR-GAPPED)</text>
+
+  <!-- Left External: Identity Provider -->
+  <g transform="translate(20, 326)">
+    <rect class="node-light" x="0" y="0" width="136" height="92" rx="11" />
+    <text class="t-title" x="68" y="34" text-anchor="middle">Identity</text>
+    <text class="t-title" x="68" y="54" text-anchor="middle">Provider</text>
+    <text class="t-sub-m" x="68" y="75" text-anchor="middle">Entra · Okta · OIDC</text>
+  </g>
+
+  <!-- Ingress Gate Column (Teal Card, Glasswall Halo style) -->
+  <g transform="translate(214, 198)">
+    <rect class="node-teal" x="0" y="0" width="234" height="316" rx="13" />
+    <text class="t-title" x="117" y="34" text-anchor="middle">Ingress &amp; Policy APIs</text>
+
+    <rect class="node-teal-inner" x="16" y="50" width="202" height="42" rx="7" />
+    <text class="t-sub" x="117" y="76" text-anchor="middle">Sync &amp; Async REST v4</text>
+
+    <rect class="node-teal-inner" x="16" y="102" width="202" height="42" rx="7" />
+    <text class="t-sub" x="117" y="128" text-anchor="middle">RFC 3507 ICAP (:1344)</text>
+
+    <rect class="node-teal-inner" x="16" y="154" width="202" height="42" rx="7" />
+    <text class="t-sub" x="117" y="180" text-anchor="middle">SMTP Mail &amp; S3/SP MFT</text>
+
+    <rect class="node-teal-inner" x="16" y="206" width="202" height="42" rx="7" />
+    <text class="t-sub" x="117" y="232" text-anchor="middle">AU PSPF &amp; TLP 2.0 Lattice</text>
+
+    <rect class="node-teal-inner" x="16" y="258" width="202" height="42" rx="7" />
+    <text class="t-sub" x="117" y="284" text-anchor="middle">Gatekeeper Profiles &amp; RBAC</text>
+  </g>
+
+  <!-- Core Stage 1: Sandboxed Deep Structural CDR -->
+  <g transform="translate(506, 206)">
+    <rect class="node-light" x="0" y="0" width="212" height="104" rx="11" />
+    <text class="t-title" x="106" y="34" text-anchor="middle">Deep Structural CDR</text>
+    <text class="t-sub-m" x="106" y="56" text-anchor="middle">85+ pure-Rust extensions</text>
+    <text class="t-sub-m" x="106" y="75" text-anchor="middle">seccomp-bpf + setrlimit</text>
+    <text class="t-sub-m" x="106" y="93" text-anchor="middle">~8.1 ms median · 99.90% IoU</text>
+  </g>
+
+  <!-- Core Stage 2: 18 Triage & Inspection Services -->
+  <g transform="translate(744, 206)">
+    <rect class="node-light" x="0" y="0" width="208" height="104" rx="11" />
+    <text class="t-title" x="104" y="34" text-anchor="middle">18 Triage Services</text>
+    <text class="t-sub-m" x="104" y="56" text-anchor="middle">YARA · PE/ELF · Entropy</text>
+    <text class="t-sub-m" x="104" y="75" text-anchor="middle">AU TFN / ABN / Medicare DLP</text>
+    <text class="t-sub-m" x="104" y="93" text-anchor="middle">CycloneDX SBOM &amp; CVE Gate</text>
+  </g>
+
+  <!-- Core Stage 3: Cross-Domain Approval Gatekeeper -->
+  <g transform="translate(506, 370)">
+    <rect class="node-light" x="0" y="0" width="212" height="100" rx="11" />
+    <text class="t-title" x="106" y="34" text-anchor="middle">Cross-Domain Gate</text>
+    <text class="t-sub-m" x="106" y="56" text-anchor="middle">Low→High &amp; High→Low rules</text>
+    <text class="t-sub-m" x="106" y="75" text-anchor="middle">N-of-M TOTP MFA sign-off</text>
+    <text class="t-sub-m" x="106" y="92" text-anchor="middle">Ed25519 signed receipts</text>
+  </g>
+
+  <!-- Core Stage 4: Durable SIEM & Telemetry -->
+  <g transform="translate(744, 370)">
+    <rect class="node-light" x="0" y="0" width="208" height="100" rx="11" />
+    <text class="t-title" x="104" y="34" text-anchor="middle">Audit &amp; SIEM DLQ</text>
+    <text class="t-sub-m" x="104" y="56" text-anchor="middle">SHA-256 hash-chained log</text>
+    <text class="t-sub-m" x="104" y="75" text-anchor="middle">SQLite dead-letter replay</text>
+    <text class="t-sub-m" x="104" y="92" text-anchor="middle">Prometheus /metrics</text>
+  </g>
+
+  <!-- Bottom Inside Enclave: Embedded State + Policy Engine -->
+  <g transform="translate(214, 548)">
+    <rect class="node-light" x="0" y="0" width="234" height="92" rx="11" />
+    <text class="t-title" x="117" y="35" text-anchor="middle">Embedded SQLite WAL</text>
+    <text class="t-sub-m" x="117" y="57" text-anchor="middle">AES-256-GCM encrypted secrets</text>
+    <text class="t-sub-m" x="117" y="76" text-anchor="middle">Zero external DB cluster needed</text>
+  </g>
+
+  <g transform="translate(506, 548)">
+    <rect class="node-light" x="0" y="0" width="212" height="96" rx="11" />
+    <text class="t-title" x="106" y="32" text-anchor="middle">Diode &amp; Clean Sinks</text>
+    <text class="t-sub-m" x="106" y="53" text-anchor="middle">UDP FEC optical diode</text>
+    <text class="t-sub-m" x="106" y="71" text-anchor="middle">S3 · SharePoint · Shares</text>
+    <text class="t-sub-m" x="106" y="88" text-anchor="middle">Pass-2 byte-identical</text>
+  </g>
+
+  <!-- Right External: Encrypted File Storage & Clean Outputs (Teal Card, Halo style) -->
+  <g transform="translate(1010, 224)">
+    <rect class="node-teal" x="0" y="0" width="210" height="288" rx="13" />
+    <text class="t-title" x="105" y="34" text-anchor="middle">Clean Outputs</text>
+    <text class="t-sub-m" x="105" y="52" text-anchor="middle" style="fill:#042F2E;">AES-256-GCM Protected</text>
+
+    <rect class="node-teal-inner" x="14" y="68" width="182" height="44" rx="7" />
+    <text class="t-sub" x="105" y="95" text-anchor="middle">Rebuilt Editable Files</text>
+
+    <rect class="node-teal-inner" x="14" y="122" width="182" height="44" rx="7" />
+    <text class="t-sub" x="105" y="149" text-anchor="middle">Quarantined Originals</text>
+
+    <rect class="node-teal-inner" x="14" y="176" width="182" height="44" rx="7" />
+    <text class="t-sub" x="105" y="203" text-anchor="middle">Forensic CDR Reports</text>
+
+    <rect class="node-teal-inner" x="14" y="230" width="182" height="44" rx="7" />
+    <text class="t-sub" x="105" y="257" text-anchor="middle">Ed25519 Receipts</text>
+  </g>
+
+  <!-- Bottom External: SOC SIEM & TIP Destinations -->
+  <g transform="translate(214, 718)">
+    <rect class="node-slate" x="0" y="0" width="356" height="68" rx="10" />
+    <text class="t-title-w" x="178" y="29" text-anchor="middle">Enterprise SIEM</text>
+    <text class="t-sub-w" x="178" y="50" text-anchor="middle">Microsoft Sentinel · Splunk HEC · Elastic · Syslog TLS</text>
+  </g>
+
+  <g transform="translate(612, 718)">
+    <rect class="node-slate" x="0" y="0" width="340" height="68" rx="10" />
+    <text class="t-title-w" x="170" y="29" text-anchor="middle">Threat Intelligence (TIP)</text>
+    <text class="t-sub-w" x="170" y="50" text-anchor="middle">STIX / TAXII 2.1 · OpenCTI · MISP · CAPEv2</text>
+  </g>
+
+  <!-- Bottom Right Deployment Badge -->
+  <g transform="translate(1010, 718)">
+    <rect class="node-slate" x="0" y="0" width="210" height="68" rx="10" />
+    <text class="t-title-w" x="105" y="29" text-anchor="middle">Deployment Modes</text>
+    <text class="t-sub-w" x="105" y="50" text-anchor="middle">Linux · Docker · K8s · Air-Gap</text>
+  </g>
+
+  <!-- FLOW ARROWS -->
+  <!-- Top clients down to Ingress APIs -->
+  <path class="flow" d="M 442 57 L 442 124 L 331 124 L 331 194" marker-end="url(#arrow-teal)" />
+  <rect x="404" y="82" width="76" height="22" rx="4" fill="#0B1220" stroke="#2DD4BF" stroke-width="0.8" />
+  <text class="t-mono" x="442" y="97" text-anchor="middle">TLS 1.3</text>
+
+  <!-- Identity Provider <-> Ingress APIs -->
+  <line class="flow" x1="210" y1="372" x2="160" y2="372" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)" />
+
+  <!-- Ingress APIs -> Deep Structural CDR -->
+  <line class="flow" x1="448" y1="258" x2="502" y2="258" marker-end="url(#arrow-teal)" />
+
+  <!-- Deep CDR -> 18 Triage Services -->
+  <line class="flow" x1="718" y1="258" x2="740" y2="258" marker-end="url(#arrow-teal)" />
+
+  <!-- 18 Triage Services <-> BYO Multi-AV (dotted with TLP:RED guardrail) -->
+  <line class="flow-dash" x1="848" y1="202" x2="848" y2="92" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)" />
+  <rect x="770" y="102" width="156" height="22" rx="4" fill="#0B1220" stroke="#F59E0B" stroke-width="0.9" />
+  <text class="t-mono-amber" x="848" y="117" text-anchor="middle">TLP:RED EGRESS BLOCK</text>
+
+  <!-- Deep CDR & Triage -> Cross-Domain Gate -->
+  <path class="flow" d="M 612 310 L 612 366" marker-end="url(#arrow-teal)" />
+  <path class="flow" d="M 848 310 L 848 338 L 664 338 L 664 366" marker-end="url(#arrow-teal)" />
+
+  <!-- Cross-Domain Gate -> Audit & SIEM DLQ -->
+  <line class="flow" x1="718" y1="420" x2="740" y2="420" marker-end="url(#arrow-teal)" />
+
+  <!-- Cross-Domain Gate -> Diode & Clean Sinks -->
+  <line class="flow" x1="612" y1="470" x2="612" y2="544" marker-end="url(#arrow-teal)" />
+
+  <!-- Ingress APIs -> Embedded SQLite WAL -->
+  <line class="flow" x1="331" y1="514" x2="331" y2="544" marker-end="url(#arrow-teal)" />
+
+  <!-- Clean Outputs routing (right side) -->
+  <path class="flow" d="M 952 258 L 986 258 L 986 292 L 1006 292" marker-end="url(#arrow-teal)" />
+  <path class="flow" d="M 952 420 L 1006 420" marker-end="url(#arrow-teal)" />
+  <path class="flow" d="M 718 596 L 1115 596 L 1115 516" marker-end="url(#arrow-teal)" />
+
+  <!-- Audit & SIEM DLQ -> External SIEM & TIP (zero box crossings!) -->
+  <path class="flow-amber" d="M 848 470 L 848 694 L 392 694 L 392 714" marker-end="url(#arrow-amber)" />
+  <path class="flow-amber" d="M 848 694 L 782 694 L 782 714" marker-end="url(#arrow-amber)" />
+  <rect x="780" y="558" width="136" height="22" rx="4" fill="#151E30" stroke="#F59E0B" stroke-width="0.9" />
+  <text class="t-mono-amber" x="848" y="573" text-anchor="middle">ZERO-LOSS DLQ</text>
+</svg>
