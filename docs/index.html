@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gantry Documentation &amp; Knowledge Centre — Yuma IT</title>
+  <meta name="description" content="Official Gantry documentation, architecture guides, Deep CDR specifications, Backup &amp; Disaster Recovery runbooks, ICAP/SMTP/MFT integration guides, and REST API v4 reference." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./docs.css" />
+</head>
+<body>
+  <header class="docs-nav">
+    <div class="docs-nav__inner">
+      <div class="docs-nav__left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle documentation navigation" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <a class="brand-link" href="#home" id="docs-brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+              <path d="M4 20V6h16v14" /><path d="M4 10h16" /><path d="M9 10v10" /><path d="M15 10v10" />
+            </svg>
+          </span>
+          <span>Gantry</span>
+        </a>
+        <span class="docs-pill">Knowledge Centre</span>
+        <span class="version-pill" title="Current Gantry release">v1.0</span>
+      </div>
+
+      <button class="nav-search-btn" id="open-search-btn" type="button" aria-label="Search all documentation">
+        <span class="nav-search-btn__left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+          <span>Search all documentation…</span>
+        </span>
+        <span class="kbd">⌘K</span>
+      </button>
+
+      <div class="docs-nav__right">
+        <a class="nav-ext" href="/">Product</a>
+        <a class="nav-ext" href="https://github.com/yumaitau/gantry" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn--primary" href="/#pilot">Book a pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <!-- Knowledge Centre Hub View -->
+  <main class="hub" id="hub-view">
+    <section class="hub-hero">
+      <div class="hub-hero__eyebrow">Gantry Documentation · Sovereign File Security</div>
+      <h1 class="hub-hero__title">Gantry Knowledge Centre</h1>
+      <p class="hub-hero__lede">
+        Architecture specifications, deployment runbooks, Backup &amp; Disaster Recovery guidance, 85-format Deep CDR references, ICAP/SMTP/MFT integrations, and REST API v4 documentation.
+      </p>
+
+      <div class="hub-search-wrap">
+        <svg class="hub-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          class="hub-search-input"
+          id="hub-search-input"
+          type="search"
+          placeholder="Search guides, CLI flags, API endpoints, backup commands, or error codes…"
+          autocomplete="off"
+        />
+        <span class="kbd hub-search-kbd">Press /</span>
+      </div>
+
+      <div class="hub-chips" aria-label="Popular topics">
+        <span class="hub-chips__label">Popular:</span>
+        <button class="chip" type="button" data-go="backup-and-dr">Backup &amp; DR</button>
+        <button class="chip" type="button" data-go="single-binary-architecture">Single-Binary Architecture</button>
+        <button class="chip" type="button" data-go="clean-file-and-passwords">Password-Protected Files</button>
+        <button class="chip" type="button" data-go="quick-start">Quick Start</button>
+        <button class="chip" type="button" data-go="icap-gateway">ICAP Gateway</button>
+        <button class="chip" type="button" data-go="rest-api-v4">REST API v4</button>
+        <button class="chip" type="button" data-go="troubleshooting">Troubleshooting</button>
+      </div>
+    </section>
+
+    <section class="hub-inline-results" id="hub-inline-results" hidden>
+      <div class="hub-inline-results__head">
+        <strong id="hub-inline-count">Search results</strong>
+        <button class="btn btn--ghost" id="hub-inline-clear" type="button">Clear search</button>
+      </div>
+      <div id="hub-inline-list"></div>
+    </section>
+
+    <section aria-label="Documentation categories">
+      <div class="cat-grid" id="hub-categories"></div>
+    </section>
+  </main>
+
+  <!-- 3-Column Documentation Reader View -->
+  <div class="docs-shell" id="reader-view" hidden>
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sidebar"></aside>
+
+    <article class="docs-article" id="docs-article">
+      <nav class="breadcrumbs" id="article-breadcrumbs" aria-label="Breadcrumb"></nav>
+      <header class="article-head">
+        <h1 class="article-title" id="article-title"></h1>
+        <p class="article-summary" id="article-summary"></p>
+        <div class="article-meta-bar">
+          <div class="article-meta" id="article-meta"></div>
+          <div class="article-actions">
+            <button class="btn btn--ghost" id="copy-md-btn" type="button">Copy as Markdown</button>
+            <button class="btn btn--ghost" id="print-pdf-btn" type="button">Print / PDF</button>
+          </div>
+        </div>
+      </header>
+      <div class="article-body" id="article-body"></div>
+      <nav class="pager" id="article-pager" aria-label="Adjacent guides"></nav>
+      <div class="help-strip">
+        <span>Need architecture review, IRAP/ISM mapping, or deployment engineering assistance?</span>
+        <a class="btn btn--secondary" href="/#pilot">Contact Yuma IT Engineering →</a>
+      </div>
+    </article>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <h2 class="toc-title">On this page</h2>
+      <ul class="toc-list" id="article-toc"></ul>
+    </aside>
+  </div>
+
+  <!-- Global Search Modal (⌘K) -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Gantry documentation" hidden>
+    <div class="search-dialog">
+      <div class="search-dialog__bar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          class="search-dialog__input"
+          id="modal-search-input"
+          type="search"
+          placeholder="Search all Gantry guides, CLI flags, APIs, error codes…"
+          autocomplete="off"
+        />
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="search-results" id="modal-search-results"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./docs-app.js"></script>
+</body>
+</html>
