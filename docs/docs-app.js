@@ -47,6 +47,9 @@ const hubInlineList = document.getElementById("hub-inline-list");
 const hubInlineClear = document.getElementById("hub-inline-clear");
 
 const sidebarEl = document.getElementById("docs-sidebar");
+const mobileDrawer = document.getElementById("mobile-drawer");
+const mobileDrawerBody = document.getElementById("mobile-drawer-body");
+const mobileDrawerClose = document.getElementById("mobile-drawer-close");
 const sidebarBackdrop = document.getElementById("sidebar-backdrop");
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
 
@@ -145,7 +148,8 @@ function renderHubCategories() {
   }).join("");
 }
 
-function renderSidebar(activeId) {
+function renderSidebarInto(container, activeId) {
+  if (!container) return;
   const groupsHtml = DOC_CATEGORIES.map((cat) => {
     const items = cat.articles
       .map(
@@ -164,12 +168,12 @@ function renderSidebar(activeId) {
     `;
   }).join("");
 
-  sidebarEl.innerHTML = `
+  container.innerHTML = `
     <a class="sidebar-home" href="#home">← Knowledge Centre Home</a>
     ${groupsHtml}
   `;
 
-  sidebarEl.querySelectorAll(".sidebar-group__btn").forEach((btn) => {
+  container.querySelectorAll(".sidebar-group__btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const grp = btn.closest(".sidebar-group");
       const collapsed = grp.classList.toggle("is-collapsed");
@@ -177,9 +181,14 @@ function renderSidebar(activeId) {
     });
   });
 
-  sidebarEl.querySelectorAll(".sidebar-link, .sidebar-home").forEach((link) => {
+  container.querySelectorAll(".sidebar-link, .sidebar-home").forEach((link) => {
     link.addEventListener("click", () => closeMobileSidebar());
   });
+}
+
+function renderSidebar(activeId) {
+  renderSidebarInto(sidebarEl, activeId);
+  renderSidebarInto(mobileDrawerBody, activeId);
 }
 
 function renderBlock(b) {
@@ -301,6 +310,7 @@ function showHub() {
   currentArticle = null;
   readerView.hidden = true;
   hubView.hidden = false;
+  renderSidebar(null);
   document.title = "Gantry Documentation & Knowledge Centre — Yuma IT";
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -386,18 +396,17 @@ function closeSearchModal() {
 }
 
 function openMobileSidebar() {
-  if (readerView.hidden) {
-    // On Hub view, jump to first article or open sidebar with first article
-    window.location.hash = "#platform-overview";
-  }
-  sidebarEl.classList.add("is-open");
+  renderSidebarInto(mobileDrawerBody, currentArticle ? currentArticle.id : null);
+  mobileDrawer.hidden = false;
   sidebarBackdrop.hidden = false;
+  document.body.style.overflow = "hidden";
   mobileMenuBtn.setAttribute("aria-expanded", "true");
 }
 
 function closeMobileSidebar() {
-  sidebarEl.classList.remove("is-open");
+  mobileDrawer.hidden = true;
   sidebarBackdrop.hidden = true;
+  document.body.style.overflow = "";
   mobileMenuBtn.setAttribute("aria-expanded", "false");
 }
 
@@ -486,15 +495,17 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
     e.preventDefault();
     openSearchModal();
-  } else if (e.key === "Escape" && !searchModal.hidden) {
-    closeSearchModal();
+  } else if (e.key === "Escape") {
+    if (!searchModal.hidden) closeSearchModal();
+    if (!mobileDrawer.hidden) closeMobileSidebar();
   }
 });
 
 mobileMenuBtn.addEventListener("click", () => {
-  if (sidebarEl.classList.contains("is-open")) closeMobileSidebar();
+  if (!mobileDrawer.hidden) closeMobileSidebar();
   else openMobileSidebar();
 });
+mobileDrawerClose?.addEventListener("click", closeMobileSidebar);
 sidebarBackdrop.addEventListener("click", closeMobileSidebar);
 
 copyMdBtn.addEventListener("click", async () => {

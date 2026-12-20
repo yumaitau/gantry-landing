@@ -122,6 +122,8 @@
       border: var(--rule-hair) solid var(--color-rule);
       padding: 2px 6px;
       border-radius: var(--radius-sm);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* N1b · Canonical SaaS Three-Section Nav */
@@ -791,10 +793,66 @@
     }
     .lightbox__frame img { width: 100%; height: auto; display: block; }
 
-    /* Responsive Collapse — Verified at 320 / 375 / 414 / 768 / 1280 px */
+    .nav__menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: var(--rule-hair) solid var(--color-rule-strong);
+      background-color: var(--color-paper-2);
+      color: var(--color-ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nav__menu-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+    .mobile-nav[hidden] { display: none; }
+    .mobile-nav {
+      border-top: var(--rule-hair) solid var(--color-rule);
+      background-color: var(--color-paper-2);
+      padding: var(--space-sm) var(--page-gutter) var(--space-md);
+      box-shadow: 0 14px 32px -12px var(--color-shadow-lg);
+    }
+    .mobile-nav__links {
+      display: grid;
+      gap: 4px;
+      margin-bottom: var(--space-sm);
+    }
+    .mobile-nav__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+    .mobile-nav__link:hover, .mobile-nav__link:active {
+      background-color: var(--color-paper-inset);
+    }
+    .mobile-nav__tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-teal);
+    }
+    .mobile-nav__footer {
+      display: grid;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-hair) solid var(--color-rule);
+    }
+    .mobile-nav__footer .btn { width: 100%; }
+
+    /* Responsive Collapse — Verified at 320 / 375 / 390 / 430 / 768 / 1280 px */
     @media (max-width: 60rem) {
       .nav__center { display: none; }
-      .nav__inner { grid-template-columns: minmax(0, 1fr) auto; }
+      .nav__menu-btn { display: inline-flex; }
+      .nav__inner { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); }
+      .nav__right { gap: var(--space-xs); }
       .hero__grid,
       .split,
       .split--reverse,
@@ -803,24 +861,80 @@
       .sovereign-row,
       .pilot-grid {
         grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
       }
       .split--reverse .media-figure { order: 2; }
       .deploy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .deploy-cell { border-bottom: var(--rule-hair) solid var(--color-rule); }
+      .deploy-cell:nth-child(2n) { border-right: none; }
+      .deploy-cell:nth-last-child(-n+2) { border-bottom: none; }
       .stat-strip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stat-cell { border-right: none; border-bottom: var(--rule-hair) solid var(--color-rule); padding-inline: 0; }
+      .stat-cell {
+        border-right: var(--rule-hair) solid var(--color-rule);
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        padding: var(--space-sm);
+      }
+      .stat-cell:first-child { padding-inline-start: var(--space-sm); }
+      .stat-cell:nth-child(2n) { border-right: none; }
+      .stat-cell:last-child {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-bottom: none;
+        padding-inline: var(--space-sm);
+      }
       .tier { border-right: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
       .tier:last-child { border-bottom: none; }
+      .tier__desc { min-height: 0; }
+      .field input, .field select, .field textarea { font-size: 16px; }
+      .ledger-wrap, .disclosure__body { -webkit-overflow-scrolling: touch; }
     }
 
     @media (max-width: 40rem) {
       .nav__by, .nav__text-cta { display: none; }
-      .hero { padding-block: var(--space-lg) var(--space-xl); }
-      .section { padding-block: var(--space-2xl); }
+      .nav__right .btn--compact { padding: 0 12px; font-size: 13px; }
+      .hero { padding-block: var(--space-md) var(--space-xl); }
+      .hero__lede { font-size: 16px; }
+      .hero__meta { gap: var(--space-2xs) var(--space-sm); font-size: 12.5px; }
+      .section { padding-block: var(--space-xl); }
+      .section__head { margin-bottom: var(--space-lg); }
       .deploy-grid, .stat-strip__grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
-      .deploy-cell { border-right: none; }
+      .deploy-cell {
+        border-right: none;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        padding: var(--space-sm) var(--space-sm);
+      }
+      .deploy-cell:last-child { border-bottom: none; }
+      .stat-cell, .stat-cell:first-child, .stat-cell:last-child {
+        grid-column: auto;
+        border-right: none;
+        border-bottom: var(--rule-hair) solid var(--color-rule);
+        padding: var(--space-sm) 0;
+      }
+      .stat-cell:last-child { border-bottom: none; }
+      .stat-cell__num { font-size: 22px; }
       .sovereign-dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .tier { padding: var(--space-md) var(--space-sm); }
+      .tier__price { font-size: 26px; }
       .enquiry-form { padding: var(--space-md) var(--space-sm); }
+      .turnstile-slot { max-width: 100%; overflow-x: auto; }
+      .form-actions { flex-direction: column; align-items: stretch; }
+      .form-actions .btn { width: 100%; }
+      .tabs { gap: var(--space-sm); -webkit-overflow-scrolling: touch; }
+      .foot-stmt { padding-block: var(--space-xl) var(--space-lg); }
+      .foot-stmt__line { margin-bottom: var(--space-lg); }
+      .foot-stmt__links { gap: var(--space-xs) var(--space-sm); }
+      .lightbox { padding: var(--space-xs); }
+      .lightbox__bar { font-size: 12.5px; }
+    }
+
+    @media (max-width: 30rem) {
+      .hero__actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero__actions .btn { width: 100%; }
+      .media-caption { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .disclosure summary { font-size: 13.5px; padding: var(--space-xs) var(--space-sm); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -855,6 +969,26 @@
       <div class="nav__right">
         <a class="nav__text-cta" href="mailto:hello@yumait.com.au">hello@yumait.com.au</a>
         <a class="btn btn--primary btn--compact" href="#pilot">Book a pilot</a>
+        <button class="nav__menu-btn" id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav class="mobile-nav__links" aria-label="Mobile navigation">
+        <a class="mobile-nav__link" href="#features">Features</a>
+        <a class="mobile-nav__link" href="#deployments">Deployments</a>
+        <a class="mobile-nav__link" href="#evidence">Evidence</a>
+        <a class="mobile-nav__link" href="#pricing">Pricing</a>
+        <a class="mobile-nav__link" href="/docs/"><span>Knowledge Centre</span><span class="mobile-nav__tag">Docs →</span></a>
+        <a class="mobile-nav__link" href="/docs/#backup-and-dr"><span>Backup &amp; DR Guide</span><span class="mobile-nav__tag">Runbook →</span></a>
+      </nav>
+      <div class="mobile-nav__footer">
+        <a class="btn btn--primary" href="#pilot">Book a 30-day pilot</a>
+        <a class="btn btn--secondary" href="mailto:hello@yumait.com.au">hello@yumait.com.au</a>
       </div>
     </div>
   </header>
@@ -1494,7 +1628,7 @@
           </div>
 
           <div class="turnstile-slot">
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAG4p0ckYkrwsq5qW" data-theme="light"></div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAG4p0ckYkrwsq5qW" data-theme="light" data-size="flexible"></div>
           </div>
 
           <div class="form-actions">
@@ -1544,6 +1678,26 @@
 
   <script>
     (function () {
+      /* Mobile Navigation Drawer Toggle */
+      const mobileToggle = document.getElementById("mobile-nav-toggle");
+      const mobileNav = document.getElementById("mobile-nav");
+      function closeMobileNav() {
+        if (!mobileNav || !mobileToggle) return;
+        mobileNav.hidden = true;
+        mobileToggle.setAttribute("aria-expanded", "false");
+      }
+      if (mobileToggle && mobileNav) {
+        mobileToggle.addEventListener("click", () => {
+          const willOpen = mobileNav.hidden;
+          mobileNav.hidden = !willOpen;
+          mobileToggle.setAttribute("aria-expanded", String(willOpen));
+        });
+        mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMobileNav));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !mobileNav.hidden) closeMobileNav();
+        });
+      }
+
       /* rAF-throttled N1b scroll frost */
       const nav = document.getElementById("site-nav");
       let ticking = false;
