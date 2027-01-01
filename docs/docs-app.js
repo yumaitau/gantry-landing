@@ -233,7 +233,7 @@ function renderArticle(art) {
   currentArticle = art;
   hubView.hidden = true;
   readerView.hidden = false;
-  document.title = `${art.title} — Gantry Knowledge Centre`;
+  document.title = `${art.title} | Gantry Knowledge Centre`;
 
   renderSidebar(art.id);
 
@@ -311,7 +311,7 @@ function showHub() {
   readerView.hidden = true;
   hubView.hidden = false;
   renderSidebar(null);
-  document.title = "Gantry Documentation & Knowledge Centre — Yuma IT";
+  document.title = "Gantry Documentation & Knowledge Centre | Yuma IT";
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 

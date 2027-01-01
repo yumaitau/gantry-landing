@@ -1,4 +1,4 @@
-// Gantry Knowledge Centre — Structured Documentation Corpus (v1.0.0)
+// Gantry Knowledge Centre: Structured Documentation Corpus (v0.1.x)
 // All CLI flags, endpoints, file paths, and metrics match the verified Gantry codebase.
 
 export const DOC_CATEGORIES = [
@@ -157,7 +157,7 @@ export const DOC_CATEGORIES = [
               { type: "table", headers: ["Profile", "vCPU", "RAM", "Disk (SSD/NVMe)", "Throughput"], rows: [
                 ["Evaluation / Lab", "2 cores", "2 GiB", "20 GiB", "Up to ~500 files/min"],
                 ["Standard Enterprise Node", "4–8 cores", "8 GiB", "100–500 GiB", "2,000+ files/min"],
-                ["High-Throughput Gateway / HA", "8–16 cores", "16–32 GiB", "500 GiB–2 TiB", "5,000+ files/min per node"]
+                ["High-Throughput Single Server", "8-16 cores", "16-32 GiB", "500 GiB-2 TiB", "5,000+ files/min"]
               ]}
             ]
           },
@@ -245,7 +245,7 @@ export const DOC_CATEGORIES = [
             heading: "Handling Password-Protected Files",
             blocks: [
               { type: "p", text: "By default, Gantry fails closed on user-password-protected PDFs, encrypted ZIPs, and encrypted 7z archives (reporting PDF-ENCRYPTED or ARCH-ENCRYPTED) because hidden malware cannot be verified inside ciphertext. Owner-password-only PDFs (permissions-only locks with an empty open password) are automatically decrypted and sanitised." },
-              { type: "p", text: "When a user knows the decryption password, they can enter it directly in the optional File Password field on Clean File, Submit, or Transfers — or pass it via the API:" },
+              { type: "p", text: "When a user knows the decryption password, they can enter it directly in the optional File Password field on Clean File, Submit, or Transfers, or pass it via the API:" },
               { type: "code", lang: "bash", code: "# Disarm a password-protected PDF or ZIP via REST API\ncurl -fsS -X POST \"https://gantry.example.org/api/v4/cdr/protect\" \\\n  -H \"X-User: analyst\" -H \"X-Apikey: $GANTRY_API_KEY\" \\\n  -F \"file=@encrypted_brief.pdf\" \\\n  -F \"password=DocumentPassword2026!\" \\\n  -F \"policy=default\"" },
               { type: "callout", kind: "ok", title: "In-Memory Only Security Guarantee", text: "Caller-supplied passwords are marked #[serde(skip)] in Rust models: they are never persisted to SQLite, never echoed in API responses, and never written to audit logs. They are transmitted solely over the private stdin pipe into the seccomp-bpf worker, used to decrypt in RAM, and discarded when the worker exits. Rebuilt outputs are delivered unencrypted and disarmed." }
             ]
@@ -290,7 +290,7 @@ export const DOC_CATEGORIES = [
               { type: "list", items: [
                 "Low-to-High (Ingress): typically enforces automated Deep CDR + AV/YARA + true-type verification with automatic release when clean.",
                 "High-to-Low (Egress): enforces mandatory protective marking detection, Proactive DLP inspection, human quarantine hold, and N-of-M MFA Separation-of-Duties approval.",
-                "Strict Separation of Duties (SoD): Gantry enforces server-side that a submitter or sponsor can never approve or release their own transfer — even with admin privileges.",
+                "Strict Separation of Duties (SoD): Gantry enforces server-side that a submitter or sponsor can never approve or release their own transfer, even with admin privileges.",
                 "Signed Release Receipts: every approved transfer emits an Ed25519-signed release receipt containing original SHA-256, rebuilt SHA-256, policy version, and approver identities."
               ]}
             ]
@@ -310,7 +310,7 @@ export const DOC_CATEGORIES = [
             blocks: [
               { type: "p", text: "Gatekeeper profiles bundle Deep CDR, Proactive DLP, true-type verification, protective marking inspection, and SBOM/CVE scanning into a single atomic pass/fail/quarantine verdict." },
               { type: "list", items: [
-                "Proactive DLP detects Australian TFNs, Medicare numbers, BSB/account numbers, credit cards (Luhn-verified), AWS/GitHub/API keys, private keys, and custom dirty-word lists — with optional fail-closed redaction.",
+                "Proactive DLP detects Australian TFNs, Medicare numbers, BSB/account numbers, credit cards (Luhn-verified), AWS/GitHub/API keys, private keys, and custom dirty-word lists, with optional fail-closed redaction.",
                 "Protective Marking Detector inspects document text, OOXML headers/footers, Microsoft Purview MIP/LabelInfo metadata, EML X-Protective-Marking headers, and RMS-encrypted containers.",
                 "Classification Lattice: supports Australian Government PSPF/ISM (OFFICIAL through TOP SECRET with CABINET, LEGAL PRIVILEGE, AUSTEO, AGAO, REL FVEY caveats) or FIRST TLP 2.0."
               ]}
@@ -350,7 +350,7 @@ export const DOC_CATEGORIES = [
             ]
           },
           {
-            heading: "2. Online Backup (Zero Downtime — Recommended)",
+            heading: "2. Online Backup (Zero Downtime, Recommended)",
             blocks: [
               { type: "p", text: "Because Gantry runs SQLite in WAL mode, always back up in two ordered steps: (1) rsync the immutable filestore/ first so every blob referenced by the database already exists in the backup, then (2) take an atomic online SQLite snapshot using sqlite3 .backup." },
               { type: "code", lang: "bash", code: "#!/usr/bin/env bash\nset -euo pipefail\n\nDATA_DIR=\"${GANTRY_DATA_DIR:-/var/lib/gantry}\"\nBACKUP_ROOT=\"/var/backups/gantry\"\nSTAMP=\"$(date -u +%Y%m%dT%H%M%SZ)\"\nDEST=\"${BACKUP_ROOT}/${STAMP}\"\numask 077\nmkdir -p \"${DEST}\"\n\n# 1. Sync immutable content-addressed filestore (and optional local transfer staging)\nrsync -a \"${DATA_DIR}/filestore/\" \"${DEST}/filestore/\"\n[ -d \"${DATA_DIR}/transfers\" ] && rsync -a \"${DATA_DIR}/transfers/\" \"${DEST}/transfers/\"\n\n# 2. Atomic WAL-safe SQLite snapshot (zero downtime)\nsqlite3 \"${DATA_DIR}/gantry.db\" \"PRAGMA busy_timeout=15000; .backup '${DEST}/gantry.db'\"\n\n# 3. Verify SQLite integrity before shipping off-host\nsqlite3 \"${DEST}/gantry.db\" \"PRAGMA quick_check;\" | grep -qx \"ok\"\n(cd \"${DEST}\" && sha256sum gantry.db > SHA256SUMS)" },
@@ -380,10 +380,10 @@ export const DOC_CATEGORIES = [
       {
         id: "air-gapped-and-diodes",
         title: "Air-Gapped & Data-Diode Deployment",
-        summary: "Running Gantry completely offline with signed unidirectional UDP/FEC data-diode transfer bundles.",
+        summary: "Running Gantry completely offline with Ed25519-signed sequenced bundles for external physical data diodes.",
         readTime: "4 min read",
-        updated: "Dec 2026",
-        keywords: "air-gapped offline data diode udp fec ed25519 osv bundle",
+        updated: "Jan 2027",
+        keywords: "air-gapped offline data diode ed25519 osv bundle",
         sections: [
           {
             heading: "Zero-Internet Operation",
@@ -392,12 +392,12 @@ export const DOC_CATEGORIES = [
             ]
           },
           {
-            heading: "Unidirectional Hardware Data Diode Mode",
+            heading: "Unidirectional Hardware Data Diode Pairing",
             blocks: [
               { type: "list", items: [
-                "Ed25519 Signed Diode Bundles: the sending Gantry node signs each disarmed file, metadata manifest, and monotonically increasing sequence number.",
-                "UDP Forward Error Correction (FEC): built-in Reed-Solomon / parity packet recovery tolerates dropped packets across optical one-way diodes with zero reverse channel.",
-                "Receiving Node Verification: validates the Ed25519 agency signature, SHA-256 digest, and anti-replay sequence state before releasing files to the high-side destination."
+                "Ed25519 Signed Diode Bundles: the sending Gantry server signs each disarmed file, metadata manifest, and monotonically increasing sequence number into a portable bundle via POST /api/v4/diode/package.",
+                "External Hardware Diode Transport: move the signed bundle across your certified optical or hardware one-way diode using its folder-drop or file-transfer proxy.",
+                "Receiving Server Verification: validates the Ed25519 agency signature, SHA-256 digest, and anti-replay sequence state via POST /api/v4/diode/ingest before releasing files to the high-side destination."
               ]}
             ]
           }
@@ -440,7 +440,7 @@ export const DOC_CATEGORIES = [
                 "1. Take an online WAL-safe backup (filestore + sqlite3 .backup) and verify PRAGMA quick_check returns ok.",
                 "2. Stop the Gantry service (systemctl stop gantry or docker compose stop gantry).",
                 "3. Replace the gantry binary or pull the new container image tag.",
-                "4. Start Gantry — idempotent SQLite schema migrations run automatically on startup.",
+                "4. Start Gantry; idempotent SQLite schema migrations run automatically on startup.",
                 "5. Verify with gantry --healthcheck, gantry --sandbox-selftest, and a test Clean File upload."
               ]}
             ]
@@ -576,9 +576,9 @@ export const DOC_CATEGORIES = [
                 ["POST /api/v4/cdr/protect", "Instant Deep CDR disarm & JSON/binary return", "Multipart password or x-file-password header"],
                 ["POST /api/v4/submit/", "Full 5-stage analysis + Deep CDR sibling generation", "Multipart password or x-file-password header"],
                 ["POST /api/v4/transfers/", "Submit file through directional cross-domain policy", "Multipart password or x-file-password header"],
-                ["GET /api/v4/submission/{sid}/summary/", "Fetch verdict, score, MITRE tags, and file tree", "—"],
-                ["GET /api/v4/system/audit", "Query tamper-evident security audit log (admin)", "—"],
-                ["POST /api/v4/mcp", "Streamable HTTP JSON-RPC 2.0 MCP server (23 tools)", "—"]
+                ["GET /api/v4/submission/{sid}/summary/", "Fetch verdict, score, MITRE tags, and file tree", "n/a"],
+                ["GET /api/v4/system/audit", "Query tamper-evident security audit log (admin)", "n/a"],
+                ["POST /api/v4/mcp", "Streamable HTTP JSON-RPC 2.0 MCP server (23 tools)", "n/a"]
               ]}
             ]
           }
@@ -610,9 +610,9 @@ export const DOC_CATEGORIES = [
                 ["--icap-bind / --icap-policy", "GANTRY_ICAP_BIND / POLICY", "(off) / default", "RFC 3507 ICAP/ICAPS gateway listener & default policy"],
                 ["--smtp-bind / --smtp-upstream", "GANTRY_SMTP_BIND / UPSTREAM", "(off)", "Native SMTP attachment sanitisation relay"],
                 ["--api-rate-limit-rpm", "GANTRY_API_RATE_LIMIT_RPM", "600", "Per-principal API rate limit (0 disables)"],
-                ["--verify-audit-log", "—", "false", "Verify SHA-256 hash chain over audit_log and exit"],
-                ["--healthcheck", "—", "—", "Zero-dependency HTTP /readyz probe and exit"],
-                ["--sandbox-selftest", "—", "false", "Verify kernel seccomp-bpf + rlimit lockdown and exit"]
+                ["--verify-audit-log", "none", "false", "Verify SHA-256 hash chain over audit_log and exit"],
+                ["--healthcheck", "none", "none", "Zero-dependency HTTP /readyz probe and exit"],
+                ["--sandbox-selftest", "none", "false", "Verify kernel seccomp-bpf + rlimit lockdown and exit"]
               ]}
             ]
           }
@@ -693,14 +693,14 @@ export const DOC_CATEGORIES = [
       },
       {
         id: "release-notes",
-        title: "Release Notes — v1.0.0",
-        summary: "Highlights of Gantry v1.0.0: 85-format pure-Rust Deep CDR, caller-supplied file password decryption, seccomp-bpf sandboxing, and cross-domain governance.",
+        title: "Release Notes (v0.1.x)",
+        summary: "Highlights of the Gantry v0.1.x releases: 85-format pure-Rust Deep CDR, caller-supplied file password decryption, seccomp-bpf sandboxing, and cross-domain governance.",
         readTime: "2 min read",
-        updated: "Dec 2026",
-        keywords: "release notes changelog v1.0.0",
+        updated: "Jan 2027",
+        keywords: "release notes changelog v0.1.4 v0.1.5",
         sections: [
           {
-            heading: "v1.0.0 — Sovereign Production Release",
+            heading: "v0.1.x Highlights",
             blocks: [
               { type: "list", items: [
                 "85-extension pure-Rust Deep CDR engine with 100% unbiased threat disarm rate and 99.90% mean visual similarity.",

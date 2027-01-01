@@ -1,6 +1,6 @@
 # Gantry Landing Site (`gantry.yumait.au`)
 
-Public marketing website and Turnstile-protected enquiry backend for **Gantry by Yuma IT** — the sovereign pure-Rust Zero Trust File Protection, Deep CDR, and Cross-Domain Platform.
+Public website and Turnstile-protected enquiry backend for **Gantry by Yuma IT**, a pure-Rust Zero Trust file protection, Deep CDR, and cross-domain platform.
 
 - **Live site:** https://gantry.yumait.au
 - **Knowledge Centre (Docs):** https://gantry.yumait.au/docs
@@ -10,8 +10,8 @@ Public marketing website and Turnstile-protected enquiry backend for **Gantry by
 
 - **Marketing Site & Knowledge Centre:** Multi-page Vite app (`index.html` + `docs/index.html`, `docs/docs-data.js`, `docs/docs-app.js`, `docs/docs.css`, `public/screenshots/*`) with unified `IBM Plex Sans` typography, instant `⌘K` documentation search, Copy-as-Markdown, and print/PDF export.
 - **Backend:** Cloudflare Worker (`src/index.ts`, configured via `cloudflare.config.ts`) providing:
-  - `GET /api/enquiry/config` — Turnstile site key & public metadata
-  - `POST /api/enquiry` — Cloudflare Turnstile verification, origin/rate-limit checks, and Cloudflare Email Sending (`gantry@yumait.au` → `hello@yumait.com.au`)
+  - `GET /api/enquiry/config`: Turnstile site key and public metadata
+  - `POST /api/enquiry`: Cloudflare Turnstile verification, origin/rate-limit checks, and Cloudflare Email Sending (`gantry@yumait.au` to `hello@yumait.com.au`)
 - **Security Headers:** `public/_headers` (strict CSP, HSTS, `X-Frame-Options: DENY`, `Referrer-Policy`)
 
 ## Development & Deployment

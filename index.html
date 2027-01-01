@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gantry — Sovereign Zero Trust File Protection &amp; Cross-Domain Platform by Yuma IT</title>
+  <title>Gantry | Sovereign Zero Trust File Protection &amp; Cross-Domain Platform by Yuma IT</title>
   <meta name="description" content="Gantry is a sovereign Zero Trust file protection solution, deployable on-prem, in the cloud, or in air-gapped networks. Accessible via Web UI, REST APIs, ICAP Server, SMTP, MFT, and AI MCP." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
      */
 
     :root {
-      /* Locked Palette — design.md (Warm Stone Paper) */
+      /* Locked Palette: design.md (Warm Stone Paper) */
       --color-paper: oklch(97.4% 0.004 80);
       --color-paper-2: oklch(99.6% 0.002 80);
       --color-paper-3: oklch(94.6% 0.006 80);
@@ -46,7 +46,7 @@
       --color-nav-frost: oklch(97.4% 0.004 80 / 0.88);
       --color-scrim: oklch(14.5% 0.008 255 / 0.84);
 
-      /* Locked Single-Family Typography — matches Gantry product UI (IBM Plex Sans) */
+      /* Locked Single-Family Typography: matches Gantry product UI (IBM Plex Sans) */
       --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
       --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
       --font-mono: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -220,7 +220,7 @@
     .nav__text-cta:hover { color: var(--color-ink); }
     .nav__text-cta:focus-visible { outline-color: var(--color-focus); }
 
-    /* Buttons — 8-State Discipline */
+    /* Buttons: 8-State Discipline */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -847,7 +847,7 @@
     }
     .mobile-nav__footer .btn { width: 100%; }
 
-    /* Responsive Collapse — Verified at 320 / 375 / 390 / 430 / 768 / 1280 px */
+    /* Responsive Collapse: Verified at 320 / 375 / 390 / 430 / 768 / 1280 px */
     @media (max-width: 60rem) {
       .nav__center { display: none; }
       .nav__menu-btn { display: inline-flex; }
@@ -1024,15 +1024,15 @@
           >
             <img
               src="/screenshots/gantry-architecture-flow.svg"
-              alt="Gantry Zero Trust file process flow diagram showing Web Workbench, REST v4, ICAP, SMTP, and MFT flowing through TLS 1.3 into Ingress and Policy APIs, kernel-sandboxed Deep Structural CDR, 18 Triage Services, optional BYO Multi-AV with TLP:RED egress block, Cross-Domain Gatekeeper, Optical Diode, AES-256-GCM Clean Outputs, and Zero-Loss SIEM/TIP DLQ"
+              alt="Gantry Zero Trust file process flow diagram showing Web Workbench, REST v4, ICAP, SMTP, and MFT flowing through TLS 1.3 into Ingress and Policy APIs, kernel-sandboxed Deep Structural CDR, 21 Triage Services, optional BYO Multi-AV with TLP:RED egress block, Cross-Domain Gatekeeper, Signed Diode Bundles, AES-256-GCM Clean Outputs, and Zero-Loss SIEM/TIP DLQ"
               width="1240"
               height="820"
               fetchpriority="high"
             />
           </button>
           <figcaption class="media-caption">
-            <span>End-to-end file process flow: ingress → sandboxed CDR → 18 services → cross-domain release.</span>
-            <span class="media-caption__action">Click diagram to expand ↗</span>
+            <span>End-to-end file process flow: ingress, sandboxed CDR, 21 services, and cross-domain release.</span>
+            <span class="media-caption__action">Click diagram to expand</span>
           </figcaption>
         </figure>
       </div>
@@ -1059,7 +1059,7 @@
         </div>
         <div class="stat-cell">
           <span class="stat-cell__num">85</span>
-          <span class="stat-cell__lbl">Pure-Rust CDR file extensions; 275 / 275 Rust tests passing</span>
+          <span class="stat-cell__lbl">Pure-Rust CDR file extensions verified by automated Rust tests</span>
         </div>
       </div>
     </div>
@@ -1070,11 +1070,11 @@
         <div class="split__copy">
           <h2>Zero Trust Deep Structural CDR</h2>
           <p>
-            Instead of relying solely on malware signatures or sandboxing, Gantry disassembles every incoming file inside a kernel-confined Rust sandbox (<code>seccomp-bpf</code> + <code>setrlimit</code>), strips active payloads and hidden metadata, and rebuilds an editable, known-good document.
+            Instead of relying solely on malware signatures or sandboxing, Gantry disassembles every incoming file inside a kernel-confined Rust sandbox (<code>seccomp-bpf</code> and <code>setrlimit</code>), strips active payloads and hidden metadata, and rebuilds an editable, known-good document.
           </p>
           <ul class="split__list">
             <li><span class="tick">✓</span><span>Reconstructs 85 extensions: PDF (including owner-locked), Office/Visio, legacy OLE2 <code>.doc</code>/<code>.xls</code>/<code>.ppt</code>, Outlook <code>.msg</code>, EPUB, SVG/HTML, 16 image formats, and recursive 7z/ZIP/TAR/BZ2/XZ/ZSTD archives.</span></li>
-            <li><span class="tick">✓</span><span>Preserves editable Word tables, Excel formulas, and searchable PDF text at <span class="tnum">99.90%</span> mean visual similarity — never flattens documents into static images.</span></li>
+            <li><span class="tick">✓</span><span>Preserves editable Word tables, Excel formulas, and searchable PDF text at <span class="tnum">99.90%</span> mean visual similarity, without flattening documents into static images.</span></li>
             <li><span class="tick">✓</span><span>Maps detections to MITRE ATT&amp;CK and extracts network/script IOCs while automatically producing a clean score-0 sibling file.</span></li>
           </ul>
         </div>
@@ -1084,7 +1084,7 @@
             class="media-trigger"
             type="button"
             data-zoom-src="/screenshots/gantry-submission-cdr.png"
-            data-zoom-title="Gantry Live Submission Inspection — Quarterly_Cabinet_Brief.docm Disarmed to Score 0"
+            data-zoom-title="Gantry Live Submission Inspection: Quarterly_Cabinet_Brief.docm Disarmed to Score 0"
             aria-label="Expand Gantry Submission Detail screenshot"
           >
             <img
@@ -1097,7 +1097,7 @@
           </button>
           <figcaption class="media-caption">
             <span><strong>Real capture:</strong> <code>Quarterly_Cabinet_Brief.docm</code> (<span class="tnum">1150</span>) rebuilt into <code>sanitized_Quarterly_Cabinet_Brief.docx</code> (<span class="tnum">0</span>).</span>
-            <span class="media-caption__action">Click to expand ↗</span>
+            <span class="media-caption__action">Click to expand</span>
           </figcaption>
         </figure>
       </div>
@@ -1111,7 +1111,7 @@
             class="media-trigger"
             type="button"
             data-zoom-src="/screenshots/gantry-transfers.png"
-            data-zoom-title="Gantry Cross-Domain Transfers — Directional Policies &amp; Quarantine Review"
+            data-zoom-title="Gantry Cross-Domain Transfers: Directional Policies &amp; Quarantine Review"
             aria-label="Expand Gantry Cross-Domain Transfers screenshot"
           >
             <img
@@ -1123,8 +1123,8 @@
             />
           </button>
           <figcaption class="media-caption">
-            <span><strong>Real capture:</strong> Low→High release alongside High→Low directional quarantine hold.</span>
-            <span class="media-caption__action">Click to expand ↗</span>
+            <span><strong>Real capture:</strong> Low-to-High release alongside High-to-Low directional quarantine hold.</span>
+            <span class="media-caption__action">Click to expand</span>
           </figcaption>
         </figure>
 
@@ -1135,20 +1135,20 @@
           </p>
           <ul class="split__list">
             <li><span class="tick">✓</span><span>Native Australian PSPF, ISM, and TLP 2.0 classification lattice parsed across banners, Office properties, and MIME headers.</span></li>
-            <li><span class="tick">✓</span><span>Enforces Low→High automated release after CDR + AV pass, and holds High→Low transfers for N-of-M distinct TOTP MFA approvers.</span></li>
-            <li><span class="tick">✓</span><span>Issues Ed25519 cryptographically signed release receipts, SHA-256 hash-chained audit logs, and built-in UDP FEC transport for physical optical diodes.</span></li>
+            <li><span class="tick">✓</span><span>Enforces Low-to-High automated release after CDR and AV pass, and holds High-to-Low transfers for N-of-M distinct MFA approvers.</span></li>
+            <li><span class="tick">✓</span><span>Issues Ed25519 cryptographically signed release receipts, SHA-256 hash-chained audit logs, and sequenced signed bundles for pairing with physical optical data diodes.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Split 3: Seamless Integration — Channel Profiles, APIs, ICAP & MFT (Copy Left · Real Screenshot Right) -->
+    <!-- Split 3: Direct Integration: Channel Profiles, APIs, ICAP & MFT (Copy Left · Real Screenshot Right) -->
     <section class="section section--paper2">
       <div class="container split">
         <div class="split__copy">
-          <h2>Seamless integration via Web UI, APIs, ICAP, SMTP, and MFT</h2>
+          <h2>Direct integration via Web UI, APIs, ICAP, SMTP, and MFT</h2>
           <p>
-            Apply distinct Gatekeeper profiles per ingress channel — combining true-type verification, Australian TFN/ABN/Medicare DLP redaction, offline CycloneDX SBOM CVE gating, and strict CDR policies without buying separate appliances.
+            Apply distinct Gatekeeper profiles per ingress channel, combining true-type verification, Australian TFN/ABN/Medicare DLP redaction, offline CycloneDX SBOM CVE gating, and strict CDR policies in one server.
           </p>
           <ul class="split__list">
             <li><span class="tick">✓</span><span>Built-in RFC 3507 ICAP server (<code>:1344</code>) for proxies and firewalls, SMTP mail relay, S3/SharePoint MFT connectors, OpenAPI REST v4, and AI Agent MCP server.</span></li>
@@ -1162,7 +1162,7 @@
             class="media-trigger"
             type="button"
             data-zoom-src="/screenshots/gantry-gatekeeper.png"
-            data-zoom-title="Gantry Gatekeeper — Channel Profiles &amp; Live Evaluation Test Bench"
+            data-zoom-title="Gantry Gatekeeper: Channel Profiles &amp; Live Evaluation Test Bench"
             aria-label="Expand Gantry Gatekeeper screenshot"
           >
             <img
@@ -1175,13 +1175,13 @@
           </button>
           <figcaption class="media-caption">
             <span><strong>Real capture:</strong> Gatekeeper channel profiles (<code>email-gateway</code>, <code>kiosk</code>, <code>zero-trust</code>) and test bench.</span>
-            <span class="media-caption__action">Click to expand ↗</span>
+            <span class="media-caption__action">Click to expand</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Split 4: 18 Analysis Services & Bring-Your-Own Multi-AV (Real Screenshot Left · Copy Right) -->
+    <!-- Split 4: 21 Analysis Services & Bring-Your-Own Multi-AV (Real Screenshot Left · Copy Right) -->
     <section class="section">
       <div class="container split split--reverse">
         <figure class="media-figure">
@@ -1189,27 +1189,27 @@
             class="media-trigger"
             type="button"
             data-zoom-src="/screenshots/gantry-services.png"
-            data-zoom-title="Gantry Analysis Services — 18 Staged Pure-Rust &amp; BYO Multi-AV Services"
+            data-zoom-title="Gantry Analysis Services: 21 Staged Pure-Rust &amp; BYO Multi-AV Services"
             aria-label="Expand Gantry Analysis Services screenshot"
           >
             <img
               src="/screenshots/gantry-services.png"
-              alt="Live Gantry Analysis Services view displaying 18 of 18 enabled services ordered across Stage 01 FILTER, Stage 02 EXTRACT, and Stage 03 CORE including BinaryInspector, Characterize, ClamAV, FrankenStrings, and IcapMultiAv"
+              alt="Live Gantry Analysis Services view displaying staged triage services across FILTER, EXTRACT, and CORE including BinaryInspector, Characterize, ClamAV, FrankenStrings, and IcapMultiAv"
               width="2880"
               height="1760"
               loading="lazy"
             />
           </button>
           <figcaption class="media-caption">
-            <span><strong>Real capture:</strong> Staged pipeline execution (<code>18 / 18</code> enabled, zero errors).</span>
-            <span class="media-caption__action">Click to expand ↗</span>
+            <span><strong>Real capture:</strong> Staged pipeline execution across Gantry's 21 analysis services.</span>
+            <span class="media-caption__action">Click to expand</span>
           </figcaption>
         </figure>
 
         <div class="split__copy">
-          <h2>18 built-in triage services and Bring-Your-Own Multi-AV</h2>
+          <h2>21 built-in triage services and Bring-Your-Own Multi-AV</h2>
           <p>
-            Never rip out accredited antivirus investments or pay punitive 20-engine renewal markups. Gantry runs 18 native triage services alongside your existing commercial and open-source scanners in one deterministic pipeline.
+            Keep the antivirus engines you already licence. Gantry runs 21 native triage services alongside your existing commercial and open-source scanners in one deterministic pipeline.
           </p>
           <ul class="split__list">
             <li><span class="tick">✓</span><span>Native pure-Rust YARA scanner, PE/ELF/Mach-O structural inspection, script deobfuscation, Shannon entropy, <code>ssdeep</code> fuzzy hashing, and CycloneDX 1.5 SBOM/CVE checks.</span></li>
@@ -1226,12 +1226,12 @@
         <div class="split__copy">
           <h2>Unified SOC overview and zero-loss SIEM streaming</h2>
           <p>
-            Give analysts one place to triage submissions, investigate extracted IOCs, monitor all 18 pipeline services, and stream tamper-evident telemetry into your enterprise SOC without losing a single log during network maintenance.
+            Give analysts one place to triage submissions, investigate extracted IOCs, monitor all 21 pipeline services, and stream tamper-evident telemetry into your enterprise SOC without losing logs during network maintenance.
           </p>
           <ul class="split__list">
             <li><span class="tick">✓</span><span>Native sinks for Microsoft Sentinel, Splunk HEC, Elastic ECS, and RFC 5425 TLS Syslog/CEF backed by a persistent SQLite dead-letter queue for automatic outage replay.</span></li>
             <li><span class="tick">✓</span><span>Bi-directional threat intelligence sync with STIX/TAXII 2.1, OpenCTI, MISP, MDE Indicator Push, and CAPEv2 dynamic sandboxing.</span></li>
-            <li><span class="tick">✓</span><span>Enterprise OIDC SSO (Microsoft Entra ID, Okta, Keycloak), granular RBAC, AES-256-GCM at-rest encryption, TLS 1.3 mTLS, and Prometheus <code>/metrics</code>.</span></li>
+            <li><span class="tick">✓</span><span>Enterprise OIDC SSO (Microsoft Entra ID, Okta, Keycloak), passkeys and TOTP MFA, granular RBAC, AES-256-GCM at-rest encryption, TLS 1.3 mTLS, and Prometheus <code>/metrics</code>.</span></li>
           </ul>
         </div>
 
@@ -1240,20 +1240,20 @@
             class="media-trigger"
             type="button"
             data-zoom-src="/screenshots/gantry-dashboard.png"
-            data-zoom-title="Gantry Operations Overview — Live Verdicts, Active Alerts &amp; 18/18 Pipeline Services"
+            data-zoom-title="Gantry Operations Overview: Live Verdicts, Active Alerts &amp; Pipeline Services"
             aria-label="Expand Gantry Operations Overview screenshot"
           >
             <img
               src="/screenshots/gantry-dashboard.png"
-              alt="Live Gantry Overview console showing 4 recent submissions including weaponised PDF, DOCM, SVG, and CSV files, 2 active TLP:RED alerts, 18 of 18 active pipeline services, and drag-and-drop quick scan"
+              alt="Live Gantry Overview console showing recent submissions including weaponised PDF, DOCM, SVG, and CSV files, active TLP:RED alerts, pipeline services, and drag-and-drop quick scan"
               width="2880"
               height="1760"
               loading="lazy"
             />
           </button>
           <figcaption class="media-caption">
-            <span><strong>Real capture:</strong> Unified Overview showing real verdicts, <code>TLP:RED</code> alerts, and <code>18 / 18</code> services.</span>
-            <span class="media-caption__action">Click to expand ↗</span>
+            <span><strong>Real capture:</strong> Unified Overview showing live verdicts, <code>TLP:RED</code> alerts, and pipeline status.</span>
+            <span class="media-caption__action">Click to expand</span>
           </figcaption>
         </figure>
       </div>
@@ -1265,25 +1265,25 @@
         <div class="section__head">
           <h2 class="section__title">Deployment options and supported file formats</h2>
           <p class="section__lede">
-            Run Gantry as a single static Linux binary, OCI container, or Kubernetes Helm workload — from cloud VPCs to physically air-gapped defence enclaves.
+            Run Gantry as a single-server Linux binary, OCI container, or single-replica Kubernetes Helm deployment, from private VPCs to physically air-gapped networks.
           </p>
         </div>
 
         <div class="deploy-grid">
           <div class="deploy-cell">
             <h3>Air-gapped &amp; diode</h3>
-            <p>100% offline single binary with embedded SQLite WAL, local ClamAV, and unidirectional UDP FEC optical diode transport.</p>
+            <p>Offline single binary with embedded SQLite WAL, local ClamAV, and Ed25519-signed sequenced bundles that pair with an external optical data diode.</p>
             <span class="deploy-cell__meta">Zero external calls</span>
           </div>
           <div class="deploy-cell">
             <h3>On-prem / private cloud</h3>
-            <p>Deploy on hardened RHEL, Ubuntu, or private VPCs with native TLS 1.3 mTLS and AES-256-GCM filestore encryption.</p>
+            <p>Deploy on hardened RHEL, Ubuntu, or private VPCs with native TLS 1.3 mTLS, AES-256-GCM filestore encryption, and automated daily backups.</p>
             <span class="deploy-cell__meta">Single static binary</span>
           </div>
           <div class="deploy-cell">
             <h3>Kubernetes &amp; OCI</h3>
-            <p>Horizontally scalable stateless CDR workers with Prometheus <code>/metrics</code>, readiness probes, and zero Windows VM overhead.</p>
-            <span class="deploy-cell__meta">EKS · AKS · OpenShift</span>
+            <p>Single-replica StatefulSet Helm chart with persistent storage, Prometheus <code>/metrics</code>, readiness probes, and zero Windows VM overhead.</p>
+            <span class="deploy-cell__meta">Distroless OCI &amp; Helm</span>
           </div>
           <div class="deploy-cell">
             <h3>Inline gateway</h3>
@@ -1316,7 +1316,7 @@
         <div class="section__head">
           <h2 class="section__title">Forensic evidence it works</h2>
           <p class="section__lede">
-            Graded across a 23-case adversarial corpus using independent external verifiers (<code>qpdf</code>, <code>poppler</code>, <code>oletools</code>, <code>exiftool</code>, and LibreOffice ink-mask visual diffing) alongside <span class="tnum">273 / 273</span> passing Rust workspace tests.
+            Graded across a 23-case adversarial corpus using independent external verifiers (<code>qpdf</code>, <code>poppler</code>, <code>oletools</code>, <code>exiftool</code>, and LibreOffice ink-mask visual diffing) alongside our automated Rust workspace test suite and formal verification proofs.
           </p>
         </div>
 
@@ -1324,60 +1324,42 @@
           <table class="ledger">
             <thead>
               <tr>
-                <th>Measured outcome (23-case unbiased corpus)</th>
+                <th>Measured outcome (23-case adversarial corpus)</th>
                 <th>Gantry (local pure-Rust CDR)</th>
-                <th>MetaDefender Cloud (default API)</th>
-                <th>Dangerzone (pixel rasterisation)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Active threats surviving in output</td>
-                <td class="ledger__win">0 / 15 (12 disarmed + 3 fail-closed blocks)</td>
-                <td class="ledger__warn">2 cases (svg_obfuscated, html_obfuscated)</td>
-                <td class="ledger__win">0 on supported formats</td>
+                <td class="ledger__win">0 / 15 (12 disarmed and 3 fail-closed blocks)</td>
               </tr>
               <tr>
                 <td>Residual hygiene findings</td>
                 <td class="ledger__win">0 cases</td>
-                <td class="ledger__warn">5 cases</td>
-                <td class="ledger__muted">N/A (rasterised)</td>
               </tr>
               <tr>
                 <td>Metadata / author PII leaks</td>
-                <td class="ledger__win">0 cases</td>
-                <td class="ledger__warn">2 cases (cloud default)</td>
                 <td class="ledger__win">0 cases</td>
               </tr>
               <tr>
                 <td>Mean visual layout similarity (ink-mask IoU)</td>
                 <td class="ledger__win">99.90%</td>
-                <td class="ledger__win">99.59%</td>
-                <td class="ledger__warn">~54–95% (font substitution)</td>
               </tr>
               <tr>
                 <td>Mean searchable text recall</td>
                 <td class="ledger__win">99.80%</td>
-                <td class="ledger__win">99.50%</td>
-                <td class="ledger__warn">~94–99% (OCR)</td>
               </tr>
               <tr>
                 <td>Mean image PSNR (re-encoded photos)</td>
                 <td class="ledger__win">82.18 dB</td>
-                <td class="ledger__win">78.34 dB</td>
-                <td class="ledger__muted">PDF output only</td>
               </tr>
               <tr>
                 <td>Editable native file format preserved</td>
                 <td class="ledger__win">Yes (DOCX, XLSX, PDF, RTF, images)</td>
-                <td class="ledger__win">Yes</td>
-                <td class="ledger__muted">No (flattened PDF only)</td>
               </tr>
               <tr>
                 <td>Pass-2 byte-identical idempotency</td>
                 <td class="ledger__win">100%</td>
-                <td class="ledger__muted">Not guaranteed</td>
-                <td class="ledger__muted">No (re-rasterises)</td>
               </tr>
             </tbody>
           </table>
@@ -1403,8 +1385,8 @@
                 <tr><td class="tnum">pdf_owner_only_js</td><td class="tnum">3</td><td class="ledger__win">A0 R0 L0 (decrypted &amp; rebuilt)</td><td class="tnum">vis 100.0% · txt 100.0%</td></tr>
                 <tr><td class="tnum">pdf_hidden_actions</td><td class="tnum">4</td><td class="ledger__win">A0 R0 L0</td><td class="tnum">vis 100.0% · txt 100.0%</td></tr>
                 <tr><td class="tnum">pdf_encrypted_userpw_js</td><td class="tnum">1</td><td class="ledger__win">Fail-closed blocked</td><td class="ledger__muted">User-password encrypted</td></tr>
-                <tr><td class="tnum">docm_macro_ext</td><td class="tnum">2</td><td class="ledger__win">A0 R0 L0 (.docm → .docx)</td><td class="tnum">vis 100.0% · txt 100.0%</td></tr>
-                <tr><td class="tnum">xlsm_macro_linked</td><td class="tnum">1</td><td class="ledger__win">A0 R0 L0 (.xlsm → .xlsx)</td><td class="tnum">vis 100.0% · txt 100.0%</td></tr>
+                <tr><td class="tnum">docm_macro_ext</td><td class="tnum">2</td><td class="ledger__win">A0 R0 L0 (.docm to .docx)</td><td class="tnum">vis 100.0% · txt 100.0%</td></tr>
+                <tr><td class="tnum">xlsm_macro_linked</td><td class="tnum">1</td><td class="ledger__win">A0 R0 L0 (.xlsm to .xlsx)</td><td class="tnum">vis 100.0% · txt 100.0%</td></tr>
                 <tr><td class="tnum">rtf_objdata_dde</td><td class="tnum">3</td><td class="ledger__win">A0 R0 L0 (visible text preserved)</td><td class="tnum">vis 98.76% · txt 97.1%</td></tr>
                 <tr><td class="tnum">svg_xss / svg_obfuscated</td><td class="tnum">4 + 4</td><td class="ledger__win">A0 R0 L0</td><td class="tnum">vis 100.0% · txt 100.0%</td></tr>
                 <tr><td class="tnum">html_xss / html_obfuscated</td><td class="tnum">4 + 9</td><td class="ledger__win">A0 R0 L0</td><td class="tnum">txt 100.0%</td></tr>
@@ -1420,84 +1402,84 @@
 
         <div class="live-proof-grid">
           <div class="live-proof-block">
-            <h3>Live external Multi-AV &amp; TLP:RED guardrail proof</h3>
+            <h3>External Multi-AV &amp; TLP:RED egress guardrails</h3>
             <p>
-              Verified against live OPSWAT MetaDefender Cloud v4 API (<code>api.metadefender.com</code>): EICAR SHA-256 returned <span class="tnum">9/11</span> detections, full pipeline submission scored <span class="tnum">1750</span> (<code>highly_malicious</code>), and <code>TLP:RED</code> files were blocked from outbound API egress before leaving the node.
+              Verified against customer-licensed external AV connectors including ClamAV, Microsoft Defender for Endpoint, outbound RFC 3507 ICAP AV, and OPSWAT MetaDefender: EICAR detections trigger high-confidence malicious verdicts, and <code>TLP:RED</code> files are blocked from outbound API egress before leaving the server.
             </p>
-            <span class="dot-line"><span class="dot" aria-hidden="true"></span> Recorded in live_metadefender_and_mde_proof.json</span>
+            <span class="dot-line"><span class="dot" aria-hidden="true"></span> Reproducible via scripts/run-assurance-suite.sh in the repository</span>
           </div>
           <div class="live-proof-block">
-            <h3>Wave 1 format &amp; ICAP Multi-AV end-to-end suite</h3>
+            <h3>Automated workspace tests &amp; formal proofs</h3>
             <p>
-              Verified across <span class="tnum">273 / 273</span> passing Rust workspace tests covering Visio (<code>.vsdm</code> → <code>.vsdx</code>), EPUB 2/3, OLE2 (<code>.doc</code>/<code>.xls</code>/<code>.ppt</code>/<code>.msg</code> + encrypted MS-OFFCRYPTO fail-closed), 7z/BZ2/XZ/ZSTD archives, Trojan Source text scrubbing, and outbound RFC 3507 ICAP Multi-AV.
+              Verified by Gantry's Rust workspace test suite and Verus formal proofs covering Office/Visio, EPUB 2/3, OLE2 (<code>.doc</code>/<code>.xls</code>/<code>.ppt</code>/<code>.msg</code> and encrypted MS-OFFCRYPTO fail-closed), 7z/BZ2/XZ/ZSTD archives, Trojan Source text scrubbing, and outbound RFC 3507 ICAP Multi-AV.
             </p>
-            <span class="dot-line"><span class="dot" aria-hidden="true"></span> cargo test --workspace · 273 passed, 0 failed</span>
+            <span class="dot-line"><span class="dot" aria-hidden="true"></span> Run cargo test --workspace on any tagged release</span>
           </div>
         </div>
 
         <p class="proof-footnote">
-          Fairness note: MetaDefender Cloud was graded under its public cloud API default workflow; on-premises MetaDefender Core exposes additional policy toggles. Gantry's 8.1 ms median reflects local loopback single-node CDR without network RTT or external AV polling. Complete reproducible reports are shared under NDA during evaluation.
+          Measurement note: Gantry's 8.1 ms median reflects local loopback single-server CDR without network RTT or external AV polling. The test harness and assurance scripts are published in the Gantry repository so evaluators can reproduce results on their own files.
         </p>
       </div>
     </section>
 
-    <!-- Transparent Australian Pricing & Sovereign Procurement -->
+    <!-- Open-Source Software & Optional Australian Support Subscriptions -->
     <section class="section" id="pricing">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title">Flat Australian licensing with every channel included</h2>
+          <h2 class="section__title">Free open-source software with optional Australian support subscriptions</h2>
           <p class="section__lede">
-            Every tier includes all 85 pure-Rust CDR extensions, all 18 triage services, every ingress protocol, and unlimited file volume. Typical deployments lower annual gateway TCO by <span class="tnum">60–75%</span> compared to multi-SKU legacy stacks.
+            Gantry itself is free to download, audit, and run with all 85 pure-Rust CDR extensions, all 21 triage services, and every ingress protocol included. The annual subscriptions below cover Canberra engineering support, onboarding, custom policy packs, and SLA coverage.
           </p>
         </div>
 
         <div class="pricing-grid">
           <div class="tier">
-            <div class="tier__name"><h3>Team &amp; Portal</h3></div>
-            <p class="tier__desc">For web upload portals, legal/finance workflows, and AI document ingestion pipelines.</p>
+            <div class="tier__name"><h3>Team &amp; Portal Support</h3></div>
+            <p class="tier__desc">Support subscription for web upload portals, legal/finance workflows, and AI document ingestion pipelines.</p>
             <div class="tier__price">A$15,000</div>
-            <div class="tier__unit">per year (ex GST) · 1 production node</div>
+            <div class="tier__unit">per year (ex GST) · 1 production server</div>
             <ul class="tier__list">
               <li><span class="tick">✓</span><span>All 85 pure-Rust CDR extensions</span></li>
-              <li><span class="tick">✓</span><span>18 triage services, YARA &amp; CycloneDX SBOM/CVE</span></li>
+              <li><span class="tick">✓</span><span>21 triage services, YARA &amp; CycloneDX SBOM/CVE</span></li>
               <li><span class="tick">✓</span><span>Web UI, REST v4, ICAP, SMTP &amp; MCP</span></li>
               <li><span class="tick">✓</span><span>ClamAV + BYO AV &amp; SIEM/TIP connectors</span></li>
               <li><span class="tick">✓</span><span>Business-hours Canberra support</span></li>
             </ul>
-            <a class="btn btn--secondary" href="#pilot" data-prefill="Team & Portal (A$15,000/yr)">Start 30-day pilot</a>
+            <a class="btn btn--secondary" href="#pilot" data-prefill="Team & Portal Support (A$15,000/yr)">Start 30-day pilot</a>
           </div>
 
           <div class="tier tier--recommended">
             <div class="tier__name">
-              <h3>Enterprise &amp; Gov Node</h3>
+              <h3>Enterprise &amp; Gov Support</h3>
               <span class="tier__flag">Recommended</span>
             </div>
-            <p class="tier__desc">For regulated enterprises and state or federal agencies operating at OFFICIAL: Sensitive+.</p>
+            <p class="tier__desc">Support subscription for regulated enterprises and state or federal agencies operating at OFFICIAL: Sensitive+.</p>
             <div class="tier__price">A$35,000</div>
-            <div class="tier__unit">per year (ex GST) · 1 prod + 1 staging node</div>
+            <div class="tier__unit">per year (ex GST) · 1 prod + 1 staging server</div>
             <ul class="tier__list">
-              <li><span class="tick">✓</span><span>Everything in Team &amp; Portal</span></li>
+              <li><span class="tick">✓</span><span>Everything in Team &amp; Portal Support</span></li>
               <li><span class="tick">✓</span><span>AU PSPF/ISM markings &amp; AU Gov DLP redaction</span></li>
               <li><span class="tick">✓</span><span>N-of-M MFA approvals &amp; Ed25519 receipts</span></li>
               <li><span class="tick">✓</span><span>MDE, outbound ICAP Multi-AV &amp; MetaDefender Core</span></li>
               <li><span class="tick">✓</span><span>Priority SLA &amp; Canberra onboarding</span></li>
             </ul>
-            <a class="btn btn--primary" href="#pilot" data-prefill="Enterprise & Gov Node (A$35,000/yr)">Request gov pilot</a>
+            <a class="btn btn--primary" href="#pilot" data-prefill="Enterprise & Gov Support (A$35,000/yr)">Request gov pilot</a>
           </div>
 
           <div class="tier">
-            <div class="tier__name"><h3>Defence &amp; HA Site</h3></div>
-            <p class="tier__desc">For high-availability enclaves, cross-domain gateways, and physical optical diode pairs.</p>
+            <div class="tier__name"><h3>Defence &amp; Multi-Enclave Support</h3></div>
+            <p class="tier__desc">Support subscription for separated enclaves, cross-domain gateways, and physical optical diode pairs.</p>
             <div class="tier__price">A$85,000</div>
-            <div class="tier__unit">per year (ex GST) · unlimited HA nodes / site</div>
+            <div class="tier__unit">per year (ex GST) · multi-enclave site support</div>
             <ul class="tier__list">
-              <li><span class="tick">✓</span><span>Unlimited HA &amp; staging nodes per site</span></li>
-              <li><span class="tick">✓</span><span>Directional cross-domain guard &amp; UDP FEC diode</span></li>
+              <li><span class="tick">✓</span><span>Support across production, staging, and diode-paired single servers</span></li>
+              <li><span class="tick">✓</span><span>Directional cross-domain guard &amp; signed diode bundles</span></li>
               <li><span class="tick">✓</span><span>Custom YARA, DLP &amp; CDR policy packs</span></li>
-              <li><span class="tick">✓</span><span>ISM traceability &amp; accreditation evidence pack</span></li>
+              <li><span class="tick">✓</span><span>ISM traceability &amp; assurance evidence pack</span></li>
               <li><span class="tick">✓</span><span>Dedicated Canberra engineering support</span></li>
             </ul>
-            <a class="btn btn--secondary" href="#pilot" data-prefill="Defence & HA Site (A$85,000/yr)">Talk to engineering</a>
+            <a class="btn btn--secondary" href="#pilot" data-prefill="Defence & Multi-Enclave Support (A$85,000/yr)">Talk to engineering</a>
           </div>
         </div>
 
@@ -1528,7 +1510,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary><span>How is Gantry different from pixel-rasterisation CDR tools?</span><span class="tnum">+</span></summary>
-            <p>Pixel-rasterisation tools flatten every document into a bitmap PDF, breaking Word editing, Excel formulas, and selectable fonts. Gantry parses and rebuilds the native document structure in pure Rust — keeping DOCX, XLSX, PPTX, PDF, RTF, and images fully editable with 99.90% mean visual similarity while eliminating active exploits, macros, scripts, and author metadata.</p>
+            <p>Pixel-rasterisation tools flatten every document into a bitmap PDF, breaking Word editing, Excel formulas, and selectable fonts. Gantry parses and rebuilds the native document structure in pure Rust, keeping DOCX, XLSX, PPTX, PDF, RTF, and images editable with 99.90% mean visual similarity while stripping active exploits, macros, scripts, and author metadata.</p>
           </details>
           <details class="faq-item">
             <summary><span>Can Gantry run in a completely air-gapped enclave with zero internet access?</span><span class="tnum">+</span></summary>
@@ -1540,7 +1522,7 @@
           </details>
           <details class="faq-item">
             <summary><span>What happens when an attacker or user submits a password-protected file?</span><span class="tnum">+</span></summary>
-            <p>Gantry fails closed by default: encrypted PDFs, ZIP/7z archives, and encrypted Office documents are blocked or quarantined rather than passed unchecked. Authorised users can optionally enter a document or archive password directly in the Clean File, Submit, or Transfers workbench (or via the <code>x-file-password</code> API header) to decrypt PDF, ZIP, and 7z files strictly in memory — never persisted to disk or logs — so Gantry can run full CDR and 18-service inspection before releasing a clean copy.</p>
+            <p>Gantry fails closed by default: encrypted PDFs, ZIP/7z archives, and encrypted Office documents are blocked or quarantined rather than passed unchecked. Authorised users can optionally enter a document or archive password directly in the Clean File, Submit, or Transfers workbench (or via the <code>x-file-password</code> API header) to decrypt PDF, ZIP, and 7z files in memory (never persisted to disk or logs) so Gantry can run full CDR and 21-service inspection before releasing a clean copy.</p>
           </details>
         </div>
       </div>
@@ -1561,11 +1543,11 @@
             </li>
             <li>
               <span class="pilot-steps__n">02</span>
-              <span><strong>Evaluation container &amp; key</strong> deployed inside your own enclave with zero external telemetry.</span>
+              <span><strong>Evaluation deployment</strong> inside your own enclave with zero external telemetry.</span>
             </li>
             <li>
               <span class="pilot-steps__n">03</span>
-              <span><strong>Forensic &amp; TCO evidence pack</strong> ready for architecture review and Commonwealth IPP procurement.</span>
+              <span><strong>Forensic &amp; architecture evidence pack</strong> ready for technical review and Commonwealth IPP procurement.</span>
             </li>
           </ol>
           <p class="pilot-direct">
@@ -1604,10 +1586,10 @@
               <label for="f-interest">Enquiry type</label>
               <select id="f-interest" name="interest">
                 <option value="30-Day Guided Pilot">30-Day Guided Pilot</option>
-                <option value="Enterprise & Gov Node (A$35,000/yr)">Enterprise &amp; Gov Node (A$35,000/yr)</option>
-                <option value="Defence & HA Site (A$85,000/yr)">Defence &amp; HA Site (A$85,000/yr)</option>
-                <option value="Team & Portal (A$15,000/yr)">Team &amp; Portal (A$15,000/yr)</option>
-                <option value="TCO & Architecture Review">TCO &amp; Architecture Review</option>
+                <option value="Enterprise & Gov Support (A$35,000/yr)">Enterprise &amp; Gov Support (A$35,000/yr)</option>
+                <option value="Defence & Multi-Enclave Support (A$85,000/yr)">Defence &amp; Multi-Enclave Support (A$85,000/yr)</option>
+                <option value="Team & Portal Support (A$15,000/yr)">Team &amp; Portal Support (A$15,000/yr)</option>
+                <option value="Architecture Review">Architecture Review</option>
                 <option value="General Enquiry">General Enquiry</option>
               </select>
             </div>

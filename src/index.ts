@@ -23,10 +23,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const ALLOWED_INTERESTS = new Set([
 	"30-Day Guided Pilot",
-	"Enterprise & Gov Node (A$35,000/yr)",
-	"Defence & HA Site (A$85,000/yr)",
-	"Team & Portal (A$15,000/yr)",
-	"TCO & Architecture Review",
+	"Enterprise & Gov Support (A$35,000/yr)",
+	"Defence & Multi-Enclave Support (A$85,000/yr)",
+	"Team & Portal Support (A$15,000/yr)",
+	"Architecture Review",
 	"General Enquiry",
 ]);
 
@@ -240,7 +240,7 @@ async function handleEnquiry(request: Request, env: Env): Promise<Response> {
 	const cf = (request as Request & { cf?: { country?: string; colo?: string } }).cf;
 	const edgeLocation = [cf?.country, cf?.colo].filter(Boolean).join(" / ") || "Unknown";
 
-	const subject = `[Gantry Enquiry ${referenceId}] ${interest} — ${organisation}`;
+	const subject = `[Gantry Enquiry ${referenceId}] ${interest} (${organisation})`;
 
 	const textLines = [
 		`New Gantry Website Enquiry (${referenceId})`,
