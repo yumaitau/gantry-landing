@@ -97,10 +97,10 @@
     <text class="t-sub-m" x="106" y="93" text-anchor="middle">~8.1 ms median · 99.90% IoU</text>
   </g>
 
-  <!-- Core Stage 2: 18 Triage & Inspection Services -->
+  <!-- Core Stage 2: 21 Triage & Inspection Services -->
   <g transform="translate(744, 206)">
     <rect class="node-light" x="0" y="0" width="208" height="104" rx="11" />
-    <text class="t-title" x="104" y="34" text-anchor="middle">18 Triage Services</text>
+    <text class="t-title" x="104" y="34" text-anchor="middle">21 Triage Services</text>
     <text class="t-sub-m" x="104" y="56" text-anchor="middle">YARA · PE/ELF · Entropy</text>
     <text class="t-sub-m" x="104" y="75" text-anchor="middle">AU TFN / ABN / Medicare DLP</text>
     <text class="t-sub-m" x="104" y="93" text-anchor="middle">CycloneDX SBOM &amp; CVE Gate</text>
@@ -135,7 +135,7 @@
   <g transform="translate(506, 548)">
     <rect class="node-light" x="0" y="0" width="212" height="96" rx="11" />
     <text class="t-title" x="106" y="32" text-anchor="middle">Diode &amp; Clean Sinks</text>
-    <text class="t-sub-m" x="106" y="53" text-anchor="middle">UDP FEC optical diode</text>
+    <text class="t-sub-m" x="106" y="53" text-anchor="middle">Signed diode bundles</text>
     <text class="t-sub-m" x="106" y="71" text-anchor="middle">S3 · SharePoint · Shares</text>
     <text class="t-sub-m" x="106" y="88" text-anchor="middle">Pass-2 byte-identical</text>
   </g>
@@ -191,10 +191,10 @@
   <!-- Ingress APIs -> Deep Structural CDR -->
   <line class="flow" x1="448" y1="258" x2="502" y2="258" marker-end="url(#arrow-teal)" />
 
-  <!-- Deep CDR -> 18 Triage Services -->
+  <!-- Deep CDR -> 21 Triage Services -->
   <line class="flow" x1="718" y1="258" x2="740" y2="258" marker-end="url(#arrow-teal)" />
 
-  <!-- 18 Triage Services <-> BYO Multi-AV (dotted with TLP:RED guardrail) -->
+  <!-- 21 Triage Services <-> BYO Multi-AV (dotted with TLP:RED guardrail) -->
   <line class="flow-dash" x1="848" y1="202" x2="848" y2="92" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)" />
   <rect x="770" y="102" width="156" height="22" rx="4" fill="#0B1220" stroke="#F59E0B" stroke-width="0.9" />
   <text class="t-mono-amber" x="848" y="117" text-anchor="middle">TLP:RED EGRESS BLOCK</text>
